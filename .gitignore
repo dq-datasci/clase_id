@@ -1,0 +1,45 @@
+# =========================
+# Python y Entornos
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv/
+env/
+venv/
+
+# =========================
+# Jupyter Notebooks
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Datos (Carpeta local)
+# =========================
+# Ignora todo el contenido dentro de la carpeta data...
+data/*
+# ...pero mantén la carpeta en el repositorio (requiere crear un archivo vacío llamado .gitkeep dentro de data/)
+!data/.gitkeep
+
+# =========================
+# Apache Spark (Generados automáticamente)
+# =========================
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# =========================
+# Archivos del Sistema Operativo
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDEs y Editores
+# =========================
+.vscode/
+.idea/
+pyrightconfig.json
