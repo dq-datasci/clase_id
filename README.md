@@ -26,18 +26,23 @@ Para ejecutar este proyecto de forma fluida, asegúrate de tener instalado:
 ```bash
 git clone [https://github.com/dqdatasci/nombre-del-repo.git](https://github.com/dqdatasci/nombre-del-repo.git)
 cd nombre-del-repo
+```
 
 **2. Crear el entorno virtual:**
 Ejecuta el siguiente comando para leer el archivo environment.yml y compilar el entorno con todas las herramientas necesarias:
+```bash
 micromamba env create -f environment.yml
+```
 (Si utilizas Conda tradicional, reemplaza micromamba por conda).
 
 **3. Activar el entorno:**
 Si ya tienes direnv integrado en tu terminal (como Zsh), simplemente aprueba la ejecución del archivo .envrc local:
+```bash
 direnv allow
-
+```
 ## Automatización Local (LSP & Entorno)
 Para que tu entorno reconozca automáticamente las rutas de Spark y configure tu linter/LSP (como Pyright en Neovim o VS Code) sin escribir configuraciones manuales, añade la siguiente función a tu archivo de configuración global de direnv (~/.config/direnv/direnvrc):
+```bash
 layout_anaconda() {
   local name=$1
   local conda_path="$HOME/micromamba"  # Ajusta a $HOME/miniconda3 si usas Conda
@@ -64,13 +69,15 @@ EOF
     echo "direnv: ❌ Error: No se encontró el entorno en $env_path"
   fi
 }
-
+```
 Al entrar a la carpeta del proyecto, direnv ejecutará el .envrc, llamará a esta función y creará tu pyrightconfig.json adaptado perfectamente a tu ruta de usuario local.
 
 
 ## 💻 Entorno de Desarrollo
 JupyterLab: Una vez activado el entorno, puedes iniciar Jupyter ejecutando:
+```bash
 jupyter lab
+```
 IntelliSense y Type Checking: El archivo pyrightconfig.json ya está configurado para apuntar al entorno virtual spark_env. Si utilizas editores como Neovim o VS Code con Pyright, el autocompletado y la validación de tipos funcionarán automáticamente (asumiendo la ruta base definida en el JSON).
 
 ## Notas Importantes
